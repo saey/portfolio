@@ -5,6 +5,7 @@ import { rounded } from "../../fonts";
 import { AuditTerminal } from "./_components/AuditTerminal";
 import { BeforeAfter } from "./_components/BeforeAfter";
 import { CardSystemDemo } from "./_components/CardSystemDemo";
+import { DesignPrDetail, ProofOfConcept, WorkflowComparison } from "./_components/CodeAsSot";
 import { DocViewer } from "./_components/DocViewer";
 import { ImageSlot, ScrollImage, type ImageAsset } from "../_components/ImageSlot";
 import { RemediationLab } from "./_components/RemediationLab";
@@ -102,6 +103,30 @@ const ICONS = {
       <rect x="8.5" y="8.5" width="12" height="12" rx="2" fill="currentColor" fillOpacity={0.15} />
     </svg>
   ),
+  // Next steps: stacked screens.
+  deliverables: (
+    <svg {...iconProps}>
+      <rect x="8.5" y="3.5" width="12" height="9" rx="1.5" fill="currentColor" fillOpacity={0.15} />
+      <path d="M5.5 6.5V15a1 1 0 0 0 1 1h11" />
+      <path d="M2.5 9.5V18a1 1 0 0 0 1 1h11" />
+    </svg>
+  ),
+  // Inspect and verify.
+  validation: (
+    <svg {...iconProps}>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M15.3 15.3L20.5 20.5M7.8 10.6l2 2 3.6-3.7" />
+    </svg>
+  ),
+  // Gauge turned up.
+  speed: (
+    <svg {...iconProps}>
+      <path d="M3.5 17a8.5 8.5 0 1 1 17 0" />
+      <path d="M12 17l4.5-5.5" />
+      <circle cx="12" cy="17" r="1.25" fill="currentColor" />
+      <path d="M6.2 11.2l1.1 1M12 8.5V10M17.8 11.2l-1.1 1" />
+    </svg>
+  ),
   // Short, searchable names.
   naming: (
     <svg {...iconProps}>
@@ -153,6 +178,7 @@ const SECTIONS = [
   { id: "remediation", label: "Accessibility & Components" },
   { id: "aem", label: "AEM & Engineering" },
   { id: "tradeoffs", label: "Trade-offs" },
+  { id: "next-steps", label: "Next Steps: Code as SOT" },
 ] as const;
 
 const META = [
@@ -703,6 +729,44 @@ Brand         195`}
                   ]}
                 />
               </div>
+            </Section>
+
+            {/* 07 */}
+            <Section index="07" id="next-steps" title="Next Steps: Design to Code — Code as SOT">
+              <Lead>
+                Shifting the source of truth for implementation from Figma to
+                code to streamline the end-to-end delivery process.
+              </Lead>
+              <List
+                cols={3}
+                items={[
+                  ["Reduce Design Deliverables", "Reduce the need to manually document numerous variants and edge cases as static Figma screens by validating actual component behaviors in code.", ICONS.deliverables],
+                  ["Minimize Design QA & Discrepancies", "Reduce design-to-code discrepancies and extensive QA during UAT by shifting design validation upstream.", ICONS.validation],
+                  ["Accelerate Delivery", "Enable Design and Engineering to work from a shared source of truth, reducing handoff friction and shortening delivery cycles.", ICONS.speed],
+                ]}
+              />
+
+              <div className="mt-14">
+                <WorkflowComparison />
+              </div>
+
+              <Subhead>Supporting the future workflow with DESIGN.md</Subhead>
+              <Body className="mb-10 max-w-3xl">
+                By combining Figma design context, existing production
+                components, and AI-readable design guidelines in DESIGN.md,
+                designers can generate implementations that better align with
+                the design system.
+              </Body>
+              <DesignPrDetail />
+
+              <Subhead>Proof of Concept</Subhead>
+              <Body className="max-w-3xl">
+                A simplified demonstration of the workflow using a white-label
+                design system is currently being prepared. It will showcase how
+                AI-assisted implementation, reusable components, and DESIGN.md
+                work together to bridge design and code.
+              </Body>
+              <ProofOfConcept />
             </Section>
           </main>
         </div>
