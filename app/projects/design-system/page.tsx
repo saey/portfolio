@@ -121,10 +121,8 @@ const ICONS = {
   // Gauge turned up.
   speed: (
     <svg {...iconProps}>
-      <path d="M3.5 17a8.5 8.5 0 1 1 17 0" />
-      <path d="M12 17l4.5-5.5" />
-      <circle cx="12" cy="17" r="1.25" fill="currentColor" />
-      <path d="M6.2 11.2l1.1 1M12 8.5V10M17.8 11.2l-1.1 1" />
+      {/* Lucide "zap" (ISC) */}
+      <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
     </svg>
   ),
   // Short, searchable names.
